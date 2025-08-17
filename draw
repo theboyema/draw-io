@@ -1,0 +1,45 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Sequence Diagram - Workout Logging">
+    <mxGraphModel dx="1200" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Lifelines -->
+        <mxCell id="lif_user" value="User" style="shape=umlLifeline;perimeter=lifelinePerimeter;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="90" height="620" as="geometry"/>
+        </mxCell>
+        <mxCell id="lif_ui" value="UI" style="shape=umlLifeline;perimeter=lifelinePerimeter;html=1;" vertex="1" parent="1">
+          <mxGeometry x="220" y="40" width="90" height="620" as="geometry"/>
+        </mxCell>
+        <mxCell id="lif_ctrl" value="Controller" style="shape=umlLifeline;perimeter=lifelinePerimeter;html=1;" vertex="1" parent="1">
+          <mxGeometry x="400" y="40" width="110" height="620" as="geometry"/>
+        </mxCell>
+        <mxCell id="lif_repo" value="Repository" style="shape=umlLifeline;perimeter=lifelinePerimeter;html=1;" vertex="1" parent="1">
+          <mxGeometry x="600" y="40" width="110" height="620" as="geometry"/>
+        </mxCell>
+        <mxCell id="lif_sqlite" value="SQLite" style="shape=umlLifeline;perimeter=lifelinePerimeter;html=1;" vertex="1" parent="1">
+          <mxGeometry x="820" y="40" width="90" height="620" as="geometry"/>
+        </mxCell>
+        <mxCell id="lif_fs" value="Firestore" style="shape=umlLifeline;perimeter=lifelinePerimeter;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="40" width="110" height="620" as="geometry"/>
+        </mxCell>
+
+        <!-- Messages (solid = request, dashed = return) -->
+        <mxCell id="m1" value="Tap 'Save Workout'" style="endArrow=block;html=1;" edge="1" parent="1" source="lif_user" target="lif_ui">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="110" as="sourcePoint"/><mxPoint x="0" y="110" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m2" value="submitWorkout(data)" style="endArrow=block;html=1;" edge="1" parent="1" source="lif_ui" target="lif_ctrl">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="150" as="sourcePoint"/><mxPoint x="0" y="150" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m3" value="validateAndCompute()" style="endArrow=block;html=1;" edge="1" parent="1" source="lif_ctrl" target="lif_repo">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="190" as="sourcePoint"/><mxPoint x="0" y="190" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m4" value="save(activity)" style="endArrow=block;html=1;" edge="1" parent="1" source="lif_repo" target="lif_sqlite">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="230" as="sourcePoint"/><mxPoint x="0" y="230" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m5" value="OK" style="endArrow=open;dashed=1;" edge="1" parent="1" source="lif_sqlite" target="lif_repo">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="270" as="sourcePoint"/><mxPoint x="0" y="270" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m6" value="sync(activity) [if online]" style="endArrow=block;html=1;" edge="1" parent="1" source="lif_repo" target="lif_fs">
+          <mx
